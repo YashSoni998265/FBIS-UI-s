@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FBIS - Govt. of Karnataka</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            colors: {
+              background: '#f0f9fe',
+              primary: {
+                DEFAULT: "#2563eb",
+                foreground: "#ffffff",
+              },
+              accent: {
+                DEFAULT: "#f59e42",
+                foreground: "#0f172a",
+              },
+              text: "#0f172a",
+              card: "#ffffff",
+            },
+            borderRadius: {
+              lg: "0.75rem",
+            },
+            boxShadow: {
+              subtle:
+                "0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)",
+              "subtle-md":
+                "0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      :root {
+        --shadow-subtle: 0 4px 6px -1px rgb(0 0 0 / 0.05),
+          0 2px 4px -2px rgb(0 0 0 / 0.05);
+        --shadow-subtle-md: 0 10px 15px -3px rgb(0 0 0 / 0.05),
+          0 4px 6px -4px rgb(0 0 0 / 0.05);
+        /* Primary page background - light blue */
+        --app-bg: #f0f9fe;
+      }
+
+      /* Ensure the gradient covers the entire page and no white sheet hides it */
+      html,
+      body,
+      #root {
+        height: 100%;
+        margin: 0;
+        background: var(--app-bg);
+        color: #0f172a;
+      }
+
+      /* Make any direct child inserted by React (top-level app wrapper) transparent so the page gradient shows */
+      /* This avoids overwriting component-level white cards which use their own bg-white */
+      #root > * {
+        background: transparent !important;
+      }
+
+      /* Make Tailwind's `bg-background` utility use the same gradient (keeps compatibility) */
+      .bg-background {
+        background: var(--app-bg) !important;
+      }
+
+      /* For Webkit-based browsers (Chrome, Safari) */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #f1f5f9;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background-color: #94a3b8;
+        border-radius: 10px;
+        border: 2px solid #f1f5f9;
+      }
+
+      .focus-ring {
+        outline: 2px solid transparent;
+        outline-offset: 2px;
+        transition-property: box-shadow;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 150ms;
+      }
+
+      .focus-ring:focus-visible {
+        box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.8), 0 0 0 4px #2563eb;
+      }
+    </style>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.5"
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
